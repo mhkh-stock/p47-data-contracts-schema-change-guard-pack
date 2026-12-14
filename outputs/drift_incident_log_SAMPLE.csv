@@ -21,5 +21,5 @@ orders,2026-11-23,2,duplicate_keys,BREAKING,QUARANTINE,8 duplicate key(s) on ord
 payments,2026-11-25,1,value_out_of_range,BREAKING,QUARANTINE,"amount_pkr has 12 value(s) outside contract range [1, None], e.g. -69,263"
 orders,2026-11-26,2,null_rate_spike,BREAKING,QUARANTINE,"customer_id is blank on 19/55 rows (35%), contract cap 2%"
 inventory,2026-11-27,1,enum_value_added,BREAKING,QUARANTINE,"warehouse_code has unapproved value(s) ['WH-03'] on 8 row(s); contract v1 allows ['WH-01', 'WH-02']"
-orders,2026-11-28,2,date_format_change,BREAKING,QUARANTINE,"order_date should be YYYY-MM-DD but 66 value(s) arrive differently, e.g. '28/11/2026'"
-payments,2026-11-29,1,stale_drop,BREAKING,QUARANTINE,"newest payment_date is 2026-11-22, 7 day(s) before the 2026-11-29 drop; contract allows 1 day(s) lag"
+orders,2026-11-28,2,date_format_change,BREAKING,QUARANTINE,"order_date should be a real YYYY-MM-DD date but 66 value(s) arrive differently, e.g. '28/11/2026'"
+payments,2026-11-29,1,stale_drop,BREAKING,QUARANTINE,"54 row(s) have payment_date outside the freshness window (newest 2026-11-22, oldest 2026-11-22, drop 2026-11-29, contract allows 1 day(s) lag and no future dates) -- stale or re-sent extract?"

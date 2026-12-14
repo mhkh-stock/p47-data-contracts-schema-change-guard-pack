@@ -8,8 +8,9 @@ values, key, freshness, daily volume and value bounds, owning
 team, version); a guard that judges every incoming drop against
 the contract version in force **before** it loads; breaking
 changes (renamed/dropped columns, type and date-format changes,
-new enum values, duplicate keys, null spikes, partial files,
-stale re-sends, silent unit/currency flips) quarantined — never
+new enum values, duplicate keys including re-sent files, null
+spikes, partial files, missing daily drops, stale re-sends, silent
+unit/currency flips) quarantined — never
 loaded — with an alert to the owning team naming the check, the
 rows and the value held; non-breaking changes (column reordering,
 extra nullable columns, safe type widening) loaded by column name

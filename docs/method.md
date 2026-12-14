@@ -17,12 +17,17 @@ The rules below are the deliverable; the numbers prove they work.
    nobody maintains a separate spreadsheet of what the file
    "should" look like.
 3. **Breaking means quarantine, never load-and-hope.** Missing or
-   renamed required column, type change to text, date-format
-   change, new enum value, duplicate keys, null-rate spike,
-   volume collapse, out-of-range values, median (unit/currency)
-   breach, stale drop. The drop is held with its findings, the
-   owning team is alerted the same morning, and reports show a
-   flagged gap.
+   renamed required column, duplicated header column, malformed
+   rows, type change to text, invalid or reformatted dates, new
+   enum value, duplicate keys (inside the drop or against earlier
+   accepted drops — a re-sent file), null-rate spike (blank and
+   NULL/None tokens), volume collapse, out-of-range values, median
+   (unit/currency) breach, stale or future business dates, and a
+   daily drop that never lands (`missing_drop`). The drop is held
+   with its findings, the owning team is alerted the same morning,
+   and reports show a flagged gap. A held drop that cannot be
+   sized (money column absent with no unique numeric stand-in) is
+   stated as value unknown.
 4. **Non-breaking loads, with a warning.** Column reordering (the
    loader reads by name, never by position), an extra nullable
    column (ignored on load), integral int→decimal widening. The
@@ -62,7 +67,14 @@ The rules below are the deliverable; the numbers prove they work.
 
 ## Daily operation
 
-1. Drops land in the landing zone (one file per source per day).
+1. Drops land in the landing zone (one file per source per day,
+   named `<source>_YYYY-MM-DD.csv`; an Excel BOM is accepted and
+   values are whitespace-stripped before judging). The guard
+   audits the full source × date grid, so a missing day is a
+   quarantined finding, not a silent gap. Unknown or misnamed
+   files fail the build cleanly with the previous warehouse and
+   outputs left untouched (the warehouse is built to a temporary
+   file and swapped in only on success).
 2. `src/build_db.py` runs the guard, loads accepted drops to the
    warehouse by column name, writes audit/incident/quarantine/
    alert logs.

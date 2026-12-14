@@ -4,7 +4,8 @@
 Run: python3 src/run_all.py            (SAMPLE data, from scratch)
      python3 src/run_all.py --client   (skip data generation; judge
                                         the drops already in
-                                        data/landing/)
+                                        data/landing/ and label every
+                                        output as client, not SAMPLE)
 """
 import subprocess
 import sys
@@ -14,9 +15,16 @@ ROOT = Path(__file__).resolve().parents[1]
 STEPS = ["build_db.py", "analysis.py", "build_charts.py",
          "build_workbook.py", "recalc.py", "build_report.py",
          "checks.py"]
+CLIENT_STEPS = {"build_db.py", "analysis.py", "build_charts.py",
+                "checks.py"}
 
 
 def main():
+    unknown = [a for a in sys.argv[1:] if a != "--client"]
+    if unknown:
+        print(f"FAIL: unknown argument(s) {unknown}; usage: "
+              "python3 src/run_all.py [--client]")
+        raise SystemExit(1)
     steps = list(STEPS)
     client = "--client" in sys.argv
     if not client:
@@ -24,7 +32,7 @@ def main():
     for step in steps:
         print(f"== src/{step}")
         cmd = [sys.executable, str(ROOT / "src" / step)]
-        if client and step == "checks.py":
+        if client and step in CLIENT_STEPS:
             cmd.append("--client")
         r = subprocess.run(cmd, cwd=ROOT)
         if r.returncode != 0:

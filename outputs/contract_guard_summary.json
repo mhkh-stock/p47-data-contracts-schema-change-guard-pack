@@ -59,7 +59,8 @@
       "rows_in_drops": 1835,
       "rows_loaded": 1468,
       "rows_held": 367,
-      "value_held_pkr_observed": 48902911
+      "value_held_pkr_observed": 48902911,
+      "value_held_unknown_drops": 0
     },
     "payments": {
       "drops": 30,
@@ -69,7 +70,8 @@
       "rows_in_drops": 1446,
       "rows_loaded": 1178,
       "rows_held": 268,
-      "value_held_pkr_observed": 11436877
+      "value_held_pkr_observed": 11436877,
+      "value_held_unknown_drops": 0
     },
     "inventory": {
       "drops": 30,
@@ -79,13 +81,15 @@
       "rows_in_drops": 2410,
       "rows_loaded": 2000,
       "rows_held": 410,
-      "value_held_pkr_observed": 10667144189
+      "value_held_pkr_observed": 10667144189,
+      "value_held_unknown_drops": 0
     }
   },
   "rows_in_drops": 5691,
   "rows_loaded": 4646,
   "rows_held": 1045,
   "value_held_pkr_observed": 10727483977,
+  "value_held_unknown_drops": 0,
   "incidents_total": 24,
   "incidents_breaking": 19,
   "incidents_non_breaking": 5,
@@ -135,7 +139,7 @@
     "from_version": 1,
     "to_version": 2,
     "effective_from": "2026-11-20",
-    "change": "optional nullable promo_code added; status value partially_dispatched approved (it was quarantined when it appeared unapproved on 2026-11-15)",
+    "change": "APPROVED change, effective 2026-11-20: add optional nullable promo_code; approve status value partially_dispatched (the value quarantined when it appeared unapproved on 2026-11-15). Backward compatible: old reports ignore promo_code.",
     "first_v2_drop_decision": "ACCEPT"
   },
   "quarantine_detail": [

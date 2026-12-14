@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Build the P47 Excel workbook (SAMPLE) with live formulas.
+"""Build the P47 Excel workbook with live formulas.
+
+Labels, period, business and every note are computed from the
+summary JSON, so a --client rebuild never claims SAMPLE facts.
 
 Sheets: ReadMe | Dashboard | Contract_Catalogue | Drop_Audit |
 Incident_Log | Quarantine | Warehouse_Totals | Method.
@@ -24,6 +27,12 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 S = json.loads((OUT / "contract_guard_summary.json").read_text(
     encoding="utf-8"))
+LABEL = "SAMPLE" if S.get("sample") else "CLIENT"
+DAYS = len(S["daily"])
+
+
+def maybe_int(raw):
+    return None if raw in ("", None) else int(raw)
 NAVY, GREY = "1A5276", "F2F3F4"
 TITLE = Font(bold=True, size=14, color=NAVY)
 HEAD = Font(bold=True, color="FFFFFF")
@@ -46,9 +55,11 @@ def sheet(wb, name, title, widths, first=False):
     ws.page_setup.fitToWidth = 1
     ws["A1"] = title
     ws["A1"].font = TITLE
-    ws["A2"] = (f"SAMPLE data -- {S['business']} (fictional), "
-                f"{S['period'][0]} to {S['period'][1]}. "
-                "Not real client work.")
+    ws["A2"] = ((f"SAMPLE data -- {S['business']} (fictional), "
+                 f"{S['period'][0]} to {S['period'][1]}. "
+                 "Not real client work.") if S.get("sample") else
+                (f"CLIENT drops -- {S['period'][0]} to "
+                 f"{S['period'][1]}."))
     ws["A2"].font = Font(italic=True, size=9, color="666666")
     for i, w in enumerate(widths, start=1):
         ws.column_dimensions[get_column_letter(i)].width = w
@@ -80,7 +91,7 @@ def main():
                    "judges every daily drop against it before loading, "
                    "quarantine for breaking changes, and an alert to "
                    "the owning team the same morning."),
-        ("SAMPLE result", f"{S['drops_total']} drops judged: "
+        (f"{LABEL} result", f"{S['drops_total']} drops judged: "
                           f"{S['accept']} accept, "
                           f"{S['accept_with_warning']} accept with warning, "
                           f"{S['quarantine']} quarantined and NOT loaded."),
@@ -89,16 +100,25 @@ def main():
                       "Quarantine sheet -- order/payment flows and "
                       "inventory snapshot valuations are not summed "
                       "into one money number."),
-        ("Approved change", "Orders contract v2 (promo_code) effective "
-                            "2026-11-20 loaded cleanly -- the same kind "
-                            "of change, approved first, is not an incident."),
+        ("Approved change",
+         (f"{S['approved_change']['source']} contract "
+          f"v{S['approved_change']['to_version']} effective "
+          f"{S['approved_change']['effective_from']}: "
+          f"{S['approved_change']['change']}")
+         if S.get("approved_change") else
+         "No approved contract change in this period."),
         ("How to use", "Dashboard for headlines (live formulas), "
                        "Contract_Catalogue for the promises, Drop_Audit "
                        "for every drop's verdict, Incident_Log / "
                        "Quarantine for what broke and what was held."),
-        ("Honesty", "SAMPLE data for a fictional business, seed 47, "
-                    "drifts planted on known dates. Alerts are a "
-                    "simulated log -- no real email/Slack was sent."),
+        ("Honesty",
+         ("SAMPLE data for a fictional business, seed 47, drifts "
+          "planted on known dates. Alerts are a simulated log -- "
+          "no real email/Slack was sent.") if S.get("sample") else
+         ("Client drops judged against the contracts in contracts/. "
+          "Alerts are a simulated log -- no real email/Slack was "
+          "sent; wiring a real channel is a client-environment "
+          "step.")),
     ]
     r = 4
     for k, v in lines:
@@ -109,7 +129,7 @@ def main():
         r += 1
 
     # ---- Drop_Audit (dashboard formulas point here) -------------------
-    ws = sheet(wb, "Drop_Audit", "Every drop judged (SAMPLE)",
+    ws = sheet(wb, "Drop_Audit", f"Every drop judged ({LABEL})",
                [12, 12, 30, 10, 11, 20, 11, 11, 18, 11])
     header(ws, 4, ["Source", "Drop date", "File", "Contract v",
                    "Rows in drop", "Decision", "Breaking findings",
@@ -121,7 +141,7 @@ def main():
                 int(row["contract_version"]), int(row["rows_in_drop"]),
                 row["decision"], int(row["breaking_findings"]),
                 int(row["warning_findings"]),
-                int(row["value_pkr_observed"]), int(row["loaded_rows"])]
+                maybe_int(row["value_pkr_observed"]), int(row["loaded_rows"])]
         for j, v in enumerate(vals, start=1):
             c = ws.cell(row=r, column=j, value=v)
             if j in (5, 7, 8, 9, 10):
@@ -134,13 +154,13 @@ def main():
     ws.auto_filter.ref = f"A4:J{last}"
 
     # ---- Dashboard (live formulas over Drop_Audit) ----------------------
-    ws = sheet(wb, "Dashboard", "Guard headlines (SAMPLE, live formulas)",
+    ws = sheet(wb, "Dashboard", f"Guard headlines ({LABEL}, live formulas)",
                [44, 20, 62])
     header(ws, 4, ["Measure", "Value", "How it is computed / note"])
     da = "Drop_Audit"
     rows = [
         ("Drops judged", f"=COUNTA({da}!A5:A{last})", '0',
-         "3 sources x 30 days"),
+         f"{len(S['sources'])} sources x {DAYS} days"),
         ("Accept", f'=COUNTIF({da}!F5:F{last},"ACCEPT")', '0',
          "Loaded, no findings"),
         ("Accept with warning (non-breaking)",
@@ -175,10 +195,17 @@ def main():
          f'=COUNTIFS({da}!A5:A{last},"inventory",{da}!F5:F{last},'
          f'"QUARANTINE")', '0', ""),
         ("Paisa overstatement prevented (PKR)",
-         S["damage_prevented"]["paisa_overstatement_prevented_pkr"], NUM,
-         "Inventory 2026-11-22 valuation as-landed minus true PKR"),
+         S["damage_prevented"]["paisa_overstatement_prevented_pkr"]
+         if S["damage_prevented"]
+         ["paisa_overstatement_prevented_pkr"] is not None
+         else "n/a", NUM,
+         (f"Inventory {S['damage_prevented']['paisa_inventory_drop']} "
+          "valuation as-landed minus true PKR")
+         if S["damage_prevented"]["paisa_inventory_drop"] else
+         "No paisa-type incident sized in this run; held drops are "
+         "sized per drop on Quarantine"),
         ("Alerts raised (simulated log)", S["alerts_total"], '0',
-         "No real email/Slack sent in this SAMPLE pack"),
+         "Simulated log only; no real email/Slack sent"),
     ]
     r = 5
     for name, value, fmt, note in rows:
@@ -201,9 +228,16 @@ def main():
                    "Max null rate", "Enum / bounds", "Description"])
     r = 5
     for row in catalogue:
-        bounds = row["enum"] or (
-            f"min {row['min']} max {row['max']} "
-            f"median {row['median_min']}-{row['median_max']}".strip())
+        bound_parts = []
+        if row["min"] != "":
+            bound_parts.append(f"min {row['min']}")
+        if row["max"] != "":
+            bound_parts.append(f"max {row['max']}")
+        if row["median_min"] != "" or row["median_max"] != "":
+            bound_parts.append(
+                f"median {row['median_min'] or '-inf'}"
+                f"-{row['median_max'] or '+inf'}")
+        bounds = row["enum"] or " ".join(bound_parts)
         vals = [row["source"], int(row["contract_version"]),
                 row["effective_from"], row["effective_to"],
                 row["owner_role"], row["column"], row["type"],
@@ -219,7 +253,7 @@ def main():
     ws.freeze_panes = "A5"
 
     # ---- Incident_Log ------------------------------------------------------
-    ws = sheet(wb, "Incident_Log", "Drift findings (SAMPLE)",
+    ws = sheet(wb, "Incident_Log", f"Drift findings ({LABEL})",
                [12, 12, 10, 26, 14, 20, 95])
     header(ws, 4, ["Source", "Drop date", "Contract v", "Check",
                    "Severity", "Decision", "Detail"])
@@ -236,7 +270,7 @@ def main():
     ws.freeze_panes = "A5"
 
     # ---- Quarantine ---------------------------------------------------------
-    ws = sheet(wb, "Quarantine", "Held drops -- never loaded (SAMPLE)",
+    ws = sheet(wb, "Quarantine", f"Held drops -- never loaded ({LABEL})",
                [12, 12, 32, 10, 11, 18, 34, 32, 16])
     header(ws, 4, ["Source", "Drop date", "File", "Contract v",
                    "Rows held", "Value observed (PKR)",
@@ -245,7 +279,7 @@ def main():
     for row in quarantine:
         vals = [row["source"], row["drop_date"], row["file_name"],
                 int(row["contract_version"]), int(row["rows_held"]),
-                int(row["value_pkr_observed"]), row["breaking_checks"],
+                maybe_int(row["value_pkr_observed"]), row["breaking_checks"],
                 row["owner_role"], row["status"]]
         for j, v in enumerate(vals, start=1):
             c = ws.cell(row=r, column=j, value=v)
@@ -258,7 +292,8 @@ def main():
     for col in (5, 6):
         letter = get_column_letter(col)
         c = ws.cell(row=r, column=col,
-                    value=f"=SUM({letter}5:{letter}{qlast})")
+                    value=(f"=SUM({letter}5:{letter}{qlast})"
+                           if quarantine else 0))
         c.number_format = NUM
         c.font = BOLD
     ws.freeze_panes = "A5"
@@ -266,7 +301,7 @@ def main():
     # ---- Warehouse_Totals -----------------------------------------------------
     w = S["warehouse"]
     ws = sheet(wb, "Warehouse_Totals",
-               "What reports read: accepted drops only (SAMPLE)",
+               f"What reports read: accepted drops only ({LABEL})",
                [46, 20, 62])
     header(ws, 4, ["Warehouse measure", "Value", "Note"])
     rows = [
@@ -276,11 +311,11 @@ def main():
          NUM, "SUM(qty*unit_price - discount), accepted drops only"),
         ("Orders with promo_code (contract v2)",
          w["orders_with_promo_code"], NUM,
-         "Approved v2 column, loaded from 2026-11-20"),
+         (f"Approved contract column, from "f"{S['approved_change']['effective_from']}") if S.get("approved_change") else "Promo codes loaded"),
         ("Payments rows loaded", w["wh_payments_rows"], NUM,
          f"from {w['wh_payments_drop_days']} accepted drop days"),
         ("Payments total loaded (PKR)", w["wh_payments_total_pkr"], NUM,
-         "USD drop held out, never converted at an invented rate"),
+         "Quarantined payment drops held out, never converted or ""hand-edited in"),
         ("Inventory snapshot rows loaded", w["wh_inventory_rows"], NUM,
          f"{w['wh_inventory_snapshot_days']} accepted snapshot days"),
         ("Latest accepted inventory snapshot",
@@ -316,13 +351,18 @@ def main():
                          "contracted or dropped), integral int->decimal "
                          "widening."),
         ("Approved change", "Agree it first, bump the contract version "
-                            "with a future effective date, then ship. "
-                            "Orders v2 promo_code is the worked example."),
-        ("Alerts", "Simulated log only in this SAMPLE pack -- no real "
+                            "with a future effective date, then ship."
+                            + (f" Worked example: "
+                               f"{S['approved_change']['source']} "
+                               f"v{S['approved_change']['to_version']} "
+                               f"from "
+                               f"{S['approved_change']['effective_from']}."
+                               if S.get("approved_change") else "")),
+        ("Alerts", "Simulated log only in this pack -- no real "
                    "email/Slack was sent. Wiring to a real channel is "
                    "a client-environment step."),
-        ("Limits", "SAMPLE data, one fictional business, 30 days, CSV "
-                   "drops, PKR. The guard proves a drop matches its "
+        ("Limits", f"{LABEL} data, {DAYS} days, CSV drops, PKR. "
+                   "The guard proves a drop matches its "
                    "contract; it cannot prove the contract itself is "
                    "the right promise, and it does not fix the "
                    "producer -- it stops the damage and names the owner."),

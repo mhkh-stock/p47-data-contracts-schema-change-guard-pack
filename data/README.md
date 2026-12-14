@@ -48,6 +48,10 @@ drops (the checks prove it).
 | `raw/data_manifest.json` | Planted-truth manifest (seed, all 90 drops, expected verdicts) — for `src/checks.py` only; the guard never reads it |
 | `schema.sql` | Warehouse + guard-table DDL |
 
+Landing files are named `<source>_YYYY-MM-DD.csv`; the guard
+audits the full source × date grid, so a missing daily drop is
+quarantined as `missing_drop` rather than silently absent.
+
 Planted drifts are the point of the sample, not data errors to
 hide: 17 drops must quarantine, 5 must load with a warning, 68
 must load clean (including the approved-v2 day). The checks fail

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Build the P47 PDF report (SAMPLE) with reportlab.
+"""Build the P47 PDF report with reportlab.
+
+Every number, date, label and narrative claim is computed from
+the summary JSON; SAMPLE-only story (planted drifts, paisa/USD
+sizing, seed) appears only in sample mode.
 
 Run: python3 src/build_report.py   (after analysis + charts)
 Output: outputs/data_contracts_guard_report_SAMPLE.pdf
@@ -19,6 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 S = json.loads((OUT / "contract_guard_summary.json").read_text(
     encoding="utf-8"))
+LABEL = "SAMPLE" if S.get("sample") else "CLIENT"
+DAYS = len(S["daily"])
 NAVY = colors.HexColor("#1A5276")
 styles = getSampleStyleSheet()
 H1 = ParagraphStyle("H1x", parent=styles["Heading1"], textColor=NAVY,
@@ -31,7 +37,7 @@ SMALL = ParagraphStyle("Smallx", parent=BODY, fontSize=8.5, leading=11.5)
 
 
 def pkr(v):
-    return f"PKR {v:,}"
+    return f"PKR {v:,}" if v is not None else "unknown"
 
 
 def table(data, widths, header=True, fontsize=8.5):
@@ -56,7 +62,10 @@ def footer(canvas, doc):
     canvas.setFillColor(colors.HexColor("#666666"))
     canvas.drawString(15 * mm, 12 * mm,
                       "SAMPLE -- Hazara Distribution Co is fictional; "
-                      "all data is synthetic demo data.")
+                      "all data is synthetic demo data."
+                      if S.get("sample") else
+                      "Client drops judged against the contracts in "
+                      "contracts/.")
     canvas.drawRightString(195 * mm, 12 * mm, f"Page {doc.page}")
     canvas.restoreState()
 
@@ -66,20 +75,32 @@ def main():
         str(OUT / "data_contracts_guard_report_SAMPLE.pdf"), pagesize=A4,
         leftMargin=15 * mm, rightMargin=15 * mm, topMargin=16 * mm,
         bottomMargin=16 * mm,
-        title="P47 Data Contracts & Schema-Change Guard (SAMPLE)",
-        author="Hashir (SAMPLE delivery)")
+        title=f"P47 Data Contracts & Schema-Change Guard ({LABEL})",
+        author="Hashir (SAMPLE delivery)" if S.get("sample")
+        else "Hashir")
     e = []
     e.append(Paragraph("Tell me before a changed file breaks my reports",
                        H1))
-    e.append(Paragraph(
-        "P47 -- Data Contracts &amp; Schema-Change Guard Pack (SAMPLE "
-        "delivery). Hazara Distribution Co, Abbottabad is a "
-        "<b>fictional</b> wholesale distributor; its three source "
-        "systems (ERP orders, bank/gateway payments, WMS inventory) "
-        f"drop one CSV a day, {S['period'][0]} to {S['period'][1]}. "
-        "The data is synthetic (seed 47) with schema drifts planted on "
-        "known dates. This is never claimed as real client work; it "
-        "proves the method.", BODY))
+    if S.get("sample"):
+        intro = (
+            "P47 -- Data Contracts &amp; Schema-Change Guard Pack "
+            "(SAMPLE delivery). Hazara Distribution Co, Abbottabad "
+            "is a <b>fictional</b> wholesale distributor; its three "
+            "source systems (ERP orders, bank/gateway payments, WMS "
+            "inventory) drop one CSV a day, "
+            f"{S['period'][0]} to {S['period'][1]}. The data is "
+            "synthetic (seed 47) with schema drifts planted on known "
+            "dates. This is never claimed as real client work; it "
+            "proves the method.")
+    else:
+        intro = (
+            "P47 -- Data Contracts &amp; Schema-Change Guard Pack. "
+            f"{len(S['sources'])} source systems "
+            f"({', '.join(S['sources'])}) drop one CSV a day, "
+            f"{S['period'][0]} to {S['period'][1]}, judged against "
+            "the contract version in force on each drop date before "
+            "anything loads.")
+    e.append(Paragraph(intro, BODY))
     e.append(Spacer(1, 4 * mm))
     e.append(table([
         ["Verdict", "Drops", "What happened"],
@@ -101,7 +122,9 @@ def main():
     ], [38 * mm, 22 * mm, 112 * mm]))
     e.append(Spacer(1, 3 * mm))
     d = S["damage_prevented"]
-    e.append(Paragraph(
+    if d["paisa_overstatement_prevented_pkr"] is not None and \
+            d["usd_payments_drop"]:
+        e.append(Paragraph(
         "The two silent killers were caught without any schema change "
         "to see: on <b>" + d["paisa_inventory_drop"] + "</b> inventory "
         "unit costs arrived in paisa (x100) -- a naive loader would "
@@ -114,6 +137,17 @@ def main():
         f"({d['usd_payments_observed_numeric_total']:,}) and never "
         "converted at an invented rate. The median bounds and currency "
         "enum in the contracts are what make these visible.", BODY))
+    elif S["quarantine"]:
+        e.append(Paragraph(
+            f"{S['quarantine']} drop(s) were quarantined before "
+            f"loading and {S['rows_held']:,} row(s) held; each held "
+            "drop is sized per drop in the quarantine table, with "
+            "no counterfactual damage figure invented.", BODY))
+    else:
+        e.append(Paragraph(
+            "No drop was quarantined in this period: every drop "
+            "matched its contract (warnings, if any, are listed in "
+            "the incident log).", BODY))
     e.append(Spacer(1, 3 * mm))
     e.append(Image(str(OUT / "drop_decisions_timeline.png"),
                    width=180 * mm, height=69 * mm))
@@ -121,16 +155,17 @@ def main():
 
     e.append(Paragraph("What broke, drop by drop", H2))
     e.append(Paragraph(
-        f"{S['incidents_total']} findings in 30 days: "
+        f"{S['incidents_total']} findings in {DAYS} days: "
         f"{S['incidents_breaking']} breaking, "
         f"{S['incidents_non_breaking']} non-breaking. Every "
         "quarantined drop below was stopped before loading; the "
-        "owning team got the alert (simulated log in this SAMPLE "
-        "pack -- no real email/Slack was sent) and the next day's "
-        "drop arrived clean again.", BODY))
+        "owning team got the alert (simulated log in this pack -- "
+        "no real email/Slack was sent).", BODY))
     e.append(Spacer(1, 3 * mm))
     rows = [["Source", "Drop date", "Rows held", "Value observed",
              "Breaking checks"]]
+    if not S["quarantine_detail"]:
+        rows.append(["-", "-", "0", "-", "no drops quarantined"])
     for q in S["quarantine_detail"]:
         rows.append([q["source"], q["drop_date"], f"{q['rows_held']:,}",
                      pkr(q["value_pkr_observed"]),
@@ -192,22 +227,42 @@ def main():
     e.append(table(rows, [24 * mm, 18 * mm, 42 * mm, 52 * mm, 36 * mm],
                    fontsize=8))
     e.append(Spacer(1, 3 * mm))
-    e.append(Paragraph(
+    approved = S.get("approved_change")
+    catalogue_text = (
         f"The catalogue holds {S['catalogue_rows']} promised columns "
         "(type, nullability, null-rate cap, enum, range and median "
-        "bounds, key flag) generated from the contract JSON files, so "
-        "documentation cannot drift from the guard. The approved-"
-        "change workflow, worked end to end in this SAMPLE: "
-        "(1) the ERP team proposes promo_code and the new status "
-        "partially_dispatched; (2) when partially_dispatched appears "
-        "early and unapproved on 2026-11-15 it is quarantined like "
-        "any other drift -- approval is not retroactive; (3) both "
-        "owners agree contract v2 on 2026-11-17 with effective date "
-        "2026-11-20; (4) from 2026-11-20 drops carry promo_code and "
-        f"load cleanly ({S['warehouse']['orders_with_promo_code']} "
-        "loaded orders carry a promo code). Same change, two "
-        "outcomes: the difference is the agreement, recorded before "
-        "the file changed.", BODY))
+        "bounds, key flag) generated from the contract JSON files, "
+        "so documentation cannot drift from the guard. ")
+    if approved and S.get("sample"):
+        workflow = (
+            "The approved-change workflow, worked end to end in this "
+            "SAMPLE: (1) the ERP team proposes promo_code and the "
+            "new status partially_dispatched; (2) when "
+            "partially_dispatched appears early and unapproved on "
+            "2026-11-15 it is quarantined like any other drift -- "
+            "approval is not retroactive; (3) both owners agree "
+            "contract v2 on 2026-11-17 with effective date "
+            "2026-11-20; (4) from 2026-11-20 drops carry promo_code "
+            f"and load cleanly ({S['warehouse']['orders_with_promo_code']} "
+            "loaded orders carry a promo code). Same change, two "
+            "outcomes: the difference is the agreement, recorded "
+            "before the file changed.")
+    elif approved:
+        workflow = (
+            f"Approved change in this period: {approved['source']} "
+            f"contract v{approved['from_version']} to "
+            f"v{approved['to_version']} effective "
+            f"{approved['effective_from']} -- {approved['change']} "
+            "Approval is never retroactive: the same change shipped "
+            "before its effective date is quarantined as drift.")
+    else:
+        workflow = (
+            "No approved contract change took effect in this "
+            "period. The workflow: agree the change first, bump the "
+            "contract version with a future effective date, then "
+            "ship; the same change shipped early is quarantined as "
+            "drift, because approval is never retroactive.")
+    e.append(Paragraph(catalogue_text + workflow, BODY))
     e.append(Spacer(1, 3 * mm))
     e.append(Image(str(OUT / "value_held_by_incident.png"),
                    width=170 * mm, height=88 * mm))
@@ -224,13 +279,15 @@ def main():
         ["Payments loaded", f"{w['wh_payments_rows']:,} rows",
          f"{w['wh_payments_drop_days']} accepted drop days"],
         ["Payments total", pkr(w["wh_payments_total_pkr"]),
-         "USD drop held out, never converted"],
+         "Quarantined payment drops held out, never converted"],
         ["Inventory snapshots", f"{w['wh_inventory_rows']:,} rows",
          f"{w['wh_inventory_snapshot_days']} accepted snapshot days"],
         ["Latest valuation",
          pkr(w["latest_inventory_valuation_pkr"]),
-         f"snapshot {w['latest_inventory_snapshot']} only; daily "
-         "snapshots are never summed"],
+         (f"snapshot {w['latest_inventory_snapshot']} only; daily "
+          "snapshots are never summed")
+         if w["latest_inventory_snapshot"] else
+         "no accepted inventory snapshot in this period"],
     ], [52 * mm, 42 * mm, 78 * mm]))
     e.append(Spacer(1, 3 * mm))
     e.append(Paragraph("Method and honest limits", H2))
@@ -244,9 +301,11 @@ def main():
         "team; non-breaking drops load by column name with a "
         "warning. Quarantined data is never hand-edited into the "
         "warehouse: the producer fixes and re-sends, or both owners "
-        "agree a new contract version. <b>Limits:</b> SAMPLE data, "
-        "one fictional business, 30 days, CSV drops, PKR only. "
-        "Alerts are a simulated log in this pack -- no real "
+        "agree a new contract version. <b>Limits:</b> "
+        + (f"SAMPLE data, one fictional business, {DAYS} days, "
+           "CSV drops, PKR only. " if S.get("sample") else
+           f"{DAYS} days of client CSV drops, PKR only. ")
+        + "Alerts are a simulated log in this pack -- no real "
         "email/Slack was sent; wiring a real channel is a "
         "client-environment step. The guard proves a drop matches "
         "its contract; it cannot prove the contract is the right "

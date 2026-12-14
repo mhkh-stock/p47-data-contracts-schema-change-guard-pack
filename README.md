@@ -86,10 +86,16 @@ values, key, freshness, daily volume bounds, value/median bounds,
 owner, version history. The catalogue CSV/workbook sheet is
 generated from those files, so docs cannot drift from the guard.
 **Judge before loading:** `src/guard.py` checks header
-(missing/renamed/extra/reordered), types, null rates, enums, key
-uniqueness, volume, ranges, median bounds, cross-column rules and
-freshness — as code, against the contract version in force on the
-drop date. **Classify:** breaking → quarantine + alert, never
+(missing/renamed/extra/reordered/duplicated), malformed rows, types,
+real calendar dates, null rates (blank and NULL/None tokens), enums,
+key uniqueness inside the drop and against earlier accepted drops
+(a re-sent file quarantines instead of double-counting), volume,
+ranges, median bounds, cross-column rules and freshness of every
+business date — as code, against the contract version in force on
+the drop date. A daily drop that never lands is itself quarantined
+(`missing_drop`) with an owner alert, never silently absent; values
+are whitespace-stripped before judging so judged values are the
+stored values, and an Excel BOM is accepted. **Classify:** breaking → quarantine + alert, never
 loaded, never hand-edited in; non-breaking → load by column name
 (never by position) + warning. **Change by agreement:** a producer
 change is a new contract version with a future effective date,
@@ -107,7 +113,11 @@ does not fix the producer, and a meaning change inside every bound
 (e.g. two similar columns swapped) can still pass. Median/volume
 bounds are tuned to this SAMPLE's volumes and are re-agreed per
 client source before go-live. `--client` judges the drops already
-in `data/landing/` without regenerating SAMPLE data.
+in `data/landing/` without regenerating SAMPLE data, and every
+output labels itself client (summary `sample: false`, no SAMPLE
+incident figures assumed); output file names keep their SAMPLE
+suffix. A held drop whose money column cannot be sized is stated
+as value unknown, never invented.
 
 ## What is inside
 
@@ -138,7 +148,7 @@ in `data/landing/` without regenerating SAMPLE data.
 | `src/recalc.py` | Recalculates the workbook in LibreOffice (headless) |
 | `src/checks.py` | Verification suite — planted-truth comparison, independent recompute, LibreOffice recalc |
 | `src/run_all.py` | One-command rebuild + checks (`--client` skips SAMPLE generation) |
-| `requirements.txt` | Pinned: `openpyxl==3.1.2`, `reportlab==5.0.1`, `matplotlib==3.6.3`, `numpy==1.26.4` (Python 3.12) |
+| `requirements.txt` | Pinned: `openpyxl==3.1.2`, `reportlab==5.0.1`, `matplotlib==3.8.4`, `numpy==1.26.4` (Python 3.12) |
 
 ## How it fits together
 
