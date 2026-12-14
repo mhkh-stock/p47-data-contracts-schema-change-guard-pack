@@ -1,0 +1,18 @@
+source,drop_date,file_name,contract_version,rows_held,value_pkr_observed,breaking_checks,owner_role,status
+payments,2026-11-10,payments_2026-11-10.csv,1,53,11507,enum_value_added;median_out_of_bounds,Finance systems team (payments producer),held_not_loaded
+orders,2026-11-12,orders_2026-11-12.csv,1,55,6869643,missing_required_column,ERP team (orders producer),held_not_loaded
+inventory,2026-11-13,inventory_2026-11-13.csv,1,80,104217559,missing_required_column,Warehouse systems team (inventory producer),held_not_loaded
+payments,2026-11-14,payments_2026-11-14.csv,1,51,3443010,missing_required_column,Finance systems team (payments producer),held_not_loaded
+orders,2026-11-15,orders_2026-11-15.csv,1,57,7625645,enum_value_added,ERP team (orders producer),held_not_loaded
+inventory,2026-11-16,inventory_2026-11-16.csv,1,80,100009018,cross_column_rule;value_out_of_range,Warehouse systems team (inventory producer),held_not_loaded
+payments,2026-11-17,payments_2026-11-17.csv,1,6,192913,volume_out_of_bounds,Finance systems team (payments producer),held_not_loaded
+orders,2026-11-18,orders_2026-11-18.csv,1,60,7855599,type_change,ERP team (orders producer),held_not_loaded
+inventory,2026-11-19,inventory_2026-11-19.csv,1,90,131257882,duplicate_keys,Warehouse systems team (inventory producer),held_not_loaded
+payments,2026-11-21,payments_2026-11-21.csv,1,54,3413953,enum_value_added,Finance systems team (payments producer),held_not_loaded
+inventory,2026-11-22,inventory_2026-11-22.csv,1,80,10221055400,median_out_of_bounds,Warehouse systems team (inventory producer),held_not_loaded
+orders,2026-11-23,orders_2026-11-23.csv,2,74,9653331,duplicate_keys,ERP team (orders producer),held_not_loaded
+payments,2026-11-25,payments_2026-11-25.csv,1,50,1226119,value_out_of_range,Finance systems team (payments producer),held_not_loaded
+orders,2026-11-26,orders_2026-11-26.csv,2,55,7636345,null_rate_spike,ERP team (orders producer),held_not_loaded
+inventory,2026-11-27,inventory_2026-11-27.csv,1,80,110604330,enum_value_added,Warehouse systems team (inventory producer),held_not_loaded
+orders,2026-11-28,orders_2026-11-28.csv,2,66,9262348,date_format_change,ERP team (orders producer),held_not_loaded
+payments,2026-11-29,payments_2026-11-29.csv,1,54,3149375,stale_drop,Finance systems team (payments producer),held_not_loaded

@@ -1,0 +1,36 @@
+source,contract_version,effective_from,effective_to,owner_role,column,type,required,nullable,max_null_rate,enum,min,max,median_min,median_max,is_key,description,contract_file
+orders,1,2026-11-01,2026-11-19,ERP team (orders producer),order_id,string,yes,no,0.0,,,,,,yes,Stable order key,contracts/orders_v1.json
+orders,1,2026-11-01,2026-11-19,ERP team (orders producer),order_date,date,yes,no,0.0,,,,,,,ISO date YYYY-MM-DD,contracts/orders_v1.json
+orders,1,2026-11-01,2026-11-19,ERP team (orders producer),customer_id,string,yes,yes,0.02,,,,,,,Customer key; rarely blank,contracts/orders_v1.json
+orders,1,2026-11-01,2026-11-19,ERP team (orders producer),sku,string,yes,no,0.0,,,,,,,Product SKU,contracts/orders_v1.json
+orders,1,2026-11-01,2026-11-19,ERP team (orders producer),qty,int,yes,no,0.0,,1,1000,,,,Units ordered,contracts/orders_v1.json
+orders,1,2026-11-01,2026-11-19,ERP team (orders producer),unit_price_pkr,int,yes,no,0.0,,1,,100,3500,,"Whole PKR per unit, never paisa, never text",contracts/orders_v1.json
+orders,1,2026-11-01,2026-11-19,ERP team (orders producer),discount_pkr,int,yes,no,0.0,,0,,,,,Whole PKR line discount,contracts/orders_v1.json
+orders,1,2026-11-01,2026-11-19,ERP team (orders producer),status,string,yes,no,0.0,completed|dispatched|pending|cancelled,,,,,,Order status; new values need a contract version,contracts/orders_v1.json
+orders,1,2026-11-01,2026-11-19,ERP team (orders producer),channel,string,yes,no,0.0,wholesale|retail|online,,,,,,Sales channel,contracts/orders_v1.json
+orders,1,2026-11-01,2026-11-19,ERP team (orders producer),warehouse_code,string,yes,no,0.0,WH-01|WH-02,,,,,,Fulfilling warehouse,contracts/orders_v1.json
+orders,2,2026-11-20,open,ERP team (orders producer),order_id,string,yes,no,0.0,,,,,,yes,Stable order key,contracts/orders_v2.json
+orders,2,2026-11-20,open,ERP team (orders producer),order_date,date,yes,no,0.0,,,,,,,ISO date YYYY-MM-DD,contracts/orders_v2.json
+orders,2,2026-11-20,open,ERP team (orders producer),customer_id,string,yes,yes,0.02,,,,,,,Customer key; rarely blank,contracts/orders_v2.json
+orders,2,2026-11-20,open,ERP team (orders producer),sku,string,yes,no,0.0,,,,,,,Product SKU,contracts/orders_v2.json
+orders,2,2026-11-20,open,ERP team (orders producer),qty,int,yes,no,0.0,,1,1000,,,,Units ordered,contracts/orders_v2.json
+orders,2,2026-11-20,open,ERP team (orders producer),unit_price_pkr,int,yes,no,0.0,,1,,100,3500,,"Whole PKR per unit, never paisa, never text",contracts/orders_v2.json
+orders,2,2026-11-20,open,ERP team (orders producer),discount_pkr,int,yes,no,0.0,,0,,,,,Whole PKR line discount,contracts/orders_v2.json
+orders,2,2026-11-20,open,ERP team (orders producer),status,string,yes,no,0.0,completed|dispatched|pending|cancelled|partially_dispatched,,,,,,Order status; partially_dispatched approved in v2,contracts/orders_v2.json
+orders,2,2026-11-20,open,ERP team (orders producer),channel,string,yes,no,0.0,wholesale|retail|online,,,,,,Sales channel,contracts/orders_v2.json
+orders,2,2026-11-20,open,ERP team (orders producer),warehouse_code,string,yes,no,0.0,WH-01|WH-02,,,,,,Fulfilling warehouse,contracts/orders_v2.json
+orders,2,2026-11-20,open,ERP team (orders producer),promo_code,string,no,yes,0.95,,,,,,,"Optional promotion code, added in v2; mostly blank",contracts/orders_v2.json
+payments,1,2026-11-01,open,Finance systems team (payments producer),payment_id,string,yes,no,0.0,,,,,,yes,Stable payment key,contracts/payments_v1.json
+payments,1,2026-11-01,open,Finance systems team (payments producer),payment_date,date,yes,no,0.0,,,,,,,ISO date YYYY-MM-DD,contracts/payments_v1.json
+payments,1,2026-11-01,open,Finance systems team (payments producer),order_id,string,yes,no,0.0,,,,,,,Order this payment settles,contracts/payments_v1.json
+payments,1,2026-11-01,open,Finance systems team (payments producer),amount_pkr,int,yes,no,0.0,,1,,500,200000,,"Whole PKR received; PKR only, never USD, never paisa",contracts/payments_v1.json
+payments,1,2026-11-01,open,Finance systems team (payments producer),method,string,yes,no,0.0,cash|bank_transfer|card|cheque,,,,,,Payment method; new values need a contract version,contracts/payments_v1.json
+payments,1,2026-11-01,open,Finance systems team (payments producer),currency,string,yes,no,0.0,PKR,,,,,,Currency code; PKR only in v1,contracts/payments_v1.json
+payments,1,2026-11-01,open,Finance systems team (payments producer),reference,string,yes,no,0.0,,,,,,,Bank/gateway reference for reconciliation,contracts/payments_v1.json
+inventory,1,2026-11-01,open,Warehouse systems team (inventory producer),sku,string,yes,no,0.0,,,,,,yes,Product SKU,contracts/inventory_v1.json
+inventory,1,2026-11-01,open,Warehouse systems team (inventory producer),warehouse_code,string,yes,no,0.0,WH-01|WH-02,,,,,yes,Warehouse; a new warehouse needs a contract version,contracts/inventory_v1.json
+inventory,1,2026-11-01,open,Warehouse systems team (inventory producer),snapshot_date,date,yes,no,0.0,,,,,,,ISO date YYYY-MM-DD,contracts/inventory_v1.json
+inventory,1,2026-11-01,open,Warehouse systems team (inventory producer),qty_on_hand,int,yes,no,0.0,,0,100000,,,,Units physically on hand; never negative,contracts/inventory_v1.json
+inventory,1,2026-11-01,open,Warehouse systems team (inventory producer),qty_reserved,int,yes,no,0.0,,0,,,,,Units reserved against orders,contracts/inventory_v1.json
+inventory,1,2026-11-01,open,Warehouse systems team (inventory producer),unit_cost_pkr,int,yes,no,0.0,,1,,200,3200,,"Whole PKR cost per unit, never paisa (median bound catches a x100 unit change)",contracts/inventory_v1.json
+inventory,1,2026-11-01,open,Warehouse systems team (inventory producer),reorder_level,int,yes,no,0.0,,0,,,,,Reorder threshold in units,contracts/inventory_v1.json

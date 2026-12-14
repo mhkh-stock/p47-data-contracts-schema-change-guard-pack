@@ -1,0 +1,531 @@
+{
+  "sample": true,
+  "business": "Hazara Distribution Co, Abbottabad",
+  "period": [
+    "2026-11-01",
+    "2026-11-30"
+  ],
+  "sources": [
+    "orders",
+    "payments",
+    "inventory"
+  ],
+  "contracts": [
+    {
+      "source": "inventory",
+      "version": 1,
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "owner_role": "Warehouse systems team (inventory producer)",
+      "contract_file": "contracts/inventory_v1.json"
+    },
+    {
+      "source": "orders",
+      "version": 1,
+      "effective_from": "2026-11-01",
+      "effective_to": "2026-11-19",
+      "owner_role": "ERP team (orders producer)",
+      "contract_file": "contracts/orders_v1.json"
+    },
+    {
+      "source": "orders",
+      "version": 2,
+      "effective_from": "2026-11-20",
+      "effective_to": null,
+      "owner_role": "ERP team (orders producer)",
+      "contract_file": "contracts/orders_v2.json"
+    },
+    {
+      "source": "payments",
+      "version": 1,
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "owner_role": "Finance systems team (payments producer)",
+      "contract_file": "contracts/payments_v1.json"
+    }
+  ],
+  "catalogue_rows": 35,
+  "drops_total": 90,
+  "accept": 68,
+  "accept_with_warning": 5,
+  "quarantine": 17,
+  "accept_rate_pct": 81.1,
+  "by_source": {
+    "orders": {
+      "drops": 30,
+      "accept": 22,
+      "accept_with_warning": 2,
+      "quarantine": 6,
+      "rows_in_drops": 1835,
+      "rows_loaded": 1468,
+      "rows_held": 367,
+      "value_held_pkr_observed": 48902911
+    },
+    "payments": {
+      "drops": 30,
+      "accept": 23,
+      "accept_with_warning": 1,
+      "quarantine": 6,
+      "rows_in_drops": 1446,
+      "rows_loaded": 1178,
+      "rows_held": 268,
+      "value_held_pkr_observed": 11436877
+    },
+    "inventory": {
+      "drops": 30,
+      "accept": 23,
+      "accept_with_warning": 2,
+      "quarantine": 5,
+      "rows_in_drops": 2410,
+      "rows_loaded": 2000,
+      "rows_held": 410,
+      "value_held_pkr_observed": 10667144189
+    }
+  },
+  "rows_in_drops": 5691,
+  "rows_loaded": 4646,
+  "rows_held": 1045,
+  "value_held_pkr_observed": 10727483977,
+  "incidents_total": 24,
+  "incidents_breaking": 19,
+  "incidents_non_breaking": 5,
+  "incidents_by_check": {
+    "column_order_changed": 2,
+    "extra_column": 2,
+    "median_out_of_bounds": 2,
+    "enum_value_added": 4,
+    "type_widening": 1,
+    "missing_required_column": 3,
+    "value_out_of_range": 2,
+    "cross_column_rule": 1,
+    "volume_out_of_bounds": 1,
+    "type_change": 1,
+    "duplicate_keys": 2,
+    "null_rate_spike": 1,
+    "date_format_change": 1,
+    "stale_drop": 1
+  },
+  "alerts_total": 22,
+  "alerts_breaking": 17,
+  "alert_channel": "simulated_log_only (no real email/Slack sent)",
+  "warehouse": {
+    "wh_orders_rows": 1468,
+    "wh_orders_net_value_pkr": 207692398,
+    "wh_orders_drop_days": 24,
+    "wh_payments_rows": 1178,
+    "wh_payments_total_pkr": 65846524,
+    "wh_payments_drop_days": 24,
+    "wh_inventory_rows": 2000,
+    "wh_inventory_snapshot_days": 25,
+    "latest_inventory_snapshot": "2026-11-30",
+    "latest_inventory_valuation_pkr": 120771088,
+    "orders_with_promo_code": 258
+  },
+  "damage_prevented": {
+    "paisa_inventory_drop": "2026-11-22",
+    "paisa_valuation_as_landed_pkr": 10221055400,
+    "paisa_valuation_true_pkr": 102210554,
+    "paisa_overstatement_prevented_pkr": 10118844846,
+    "usd_payments_drop": "2026-11-10",
+    "usd_payments_observed_numeric_total": 11507,
+    "note": "USD total is the as-landed numeric sum, not converted at an invented rate. Other quarantined drops are sized by rows/value held, not by an invented counterfactual."
+  },
+  "approved_change": {
+    "source": "orders",
+    "from_version": 1,
+    "to_version": 2,
+    "effective_from": "2026-11-20",
+    "change": "optional nullable promo_code added; status value partially_dispatched approved (it was quarantined when it appeared unapproved on 2026-11-15)",
+    "first_v2_drop_decision": "ACCEPT"
+  },
+  "quarantine_detail": [
+    {
+      "source": "payments",
+      "drop_date": "2026-11-10",
+      "rows_held": 53,
+      "value_pkr_observed": 11507,
+      "breaking_checks": "enum_value_added;median_out_of_bounds"
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-12",
+      "rows_held": 55,
+      "value_pkr_observed": 6869643,
+      "breaking_checks": "missing_required_column"
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-13",
+      "rows_held": 80,
+      "value_pkr_observed": 104217559,
+      "breaking_checks": "missing_required_column"
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-14",
+      "rows_held": 51,
+      "value_pkr_observed": 3443010,
+      "breaking_checks": "missing_required_column"
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-15",
+      "rows_held": 57,
+      "value_pkr_observed": 7625645,
+      "breaking_checks": "enum_value_added"
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-16",
+      "rows_held": 80,
+      "value_pkr_observed": 100009018,
+      "breaking_checks": "cross_column_rule;value_out_of_range"
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-17",
+      "rows_held": 6,
+      "value_pkr_observed": 192913,
+      "breaking_checks": "volume_out_of_bounds"
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-18",
+      "rows_held": 60,
+      "value_pkr_observed": 7855599,
+      "breaking_checks": "type_change"
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-19",
+      "rows_held": 90,
+      "value_pkr_observed": 131257882,
+      "breaking_checks": "duplicate_keys"
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-21",
+      "rows_held": 54,
+      "value_pkr_observed": 3413953,
+      "breaking_checks": "enum_value_added"
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-22",
+      "rows_held": 80,
+      "value_pkr_observed": 10221055400,
+      "breaking_checks": "median_out_of_bounds"
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-23",
+      "rows_held": 74,
+      "value_pkr_observed": 9653331,
+      "breaking_checks": "duplicate_keys"
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-25",
+      "rows_held": 50,
+      "value_pkr_observed": 1226119,
+      "breaking_checks": "value_out_of_range"
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-26",
+      "rows_held": 55,
+      "value_pkr_observed": 7636345,
+      "breaking_checks": "null_rate_spike"
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-27",
+      "rows_held": 80,
+      "value_pkr_observed": 110604330,
+      "breaking_checks": "enum_value_added"
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-28",
+      "rows_held": 66,
+      "value_pkr_observed": 9262348,
+      "breaking_checks": "date_format_change"
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-29",
+      "rows_held": 54,
+      "value_pkr_observed": 3149375,
+      "breaking_checks": "stale_drop"
+    }
+  ],
+  "warning_detail": [
+    {
+      "source": "orders",
+      "drop_date": "2026-11-05",
+      "check_name": "column_order_changed"
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-06",
+      "check_name": "column_order_changed"
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-07",
+      "check_name": "extra_column"
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-08",
+      "check_name": "extra_column"
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-11",
+      "check_name": "type_widening"
+    }
+  ],
+  "daily": [
+    {
+      "drop_date": "2026-11-01",
+      "accept": 3,
+      "warning": 0,
+      "quarantine": 0,
+      "rows_loaded": 187,
+      "rows_held": 0
+    },
+    {
+      "drop_date": "2026-11-02",
+      "accept": 3,
+      "warning": 0,
+      "quarantine": 0,
+      "rows_loaded": 187,
+      "rows_held": 0
+    },
+    {
+      "drop_date": "2026-11-03",
+      "accept": 3,
+      "warning": 0,
+      "quarantine": 0,
+      "rows_loaded": 199,
+      "rows_held": 0
+    },
+    {
+      "drop_date": "2026-11-04",
+      "accept": 3,
+      "warning": 0,
+      "quarantine": 0,
+      "rows_loaded": 188,
+      "rows_held": 0
+    },
+    {
+      "drop_date": "2026-11-05",
+      "accept": 2,
+      "warning": 1,
+      "quarantine": 0,
+      "rows_loaded": 196,
+      "rows_held": 0
+    },
+    {
+      "drop_date": "2026-11-06",
+      "accept": 2,
+      "warning": 1,
+      "quarantine": 0,
+      "rows_loaded": 190,
+      "rows_held": 0
+    },
+    {
+      "drop_date": "2026-11-07",
+      "accept": 2,
+      "warning": 1,
+      "quarantine": 0,
+      "rows_loaded": 199,
+      "rows_held": 0
+    },
+    {
+      "drop_date": "2026-11-08",
+      "accept": 2,
+      "warning": 1,
+      "quarantine": 0,
+      "rows_loaded": 194,
+      "rows_held": 0
+    },
+    {
+      "drop_date": "2026-11-09",
+      "accept": 3,
+      "warning": 0,
+      "quarantine": 0,
+      "rows_loaded": 189,
+      "rows_held": 0
+    },
+    {
+      "drop_date": "2026-11-10",
+      "accept": 2,
+      "warning": 0,
+      "quarantine": 1,
+      "rows_loaded": 137,
+      "rows_held": 53
+    },
+    {
+      "drop_date": "2026-11-11",
+      "accept": 2,
+      "warning": 1,
+      "quarantine": 0,
+      "rows_loaded": 189,
+      "rows_held": 0
+    },
+    {
+      "drop_date": "2026-11-12",
+      "accept": 2,
+      "warning": 0,
+      "quarantine": 1,
+      "rows_loaded": 124,
+      "rows_held": 55
+    },
+    {
+      "drop_date": "2026-11-13",
+      "accept": 2,
+      "warning": 0,
+      "quarantine": 1,
+      "rows_loaded": 115,
+      "rows_held": 80
+    },
+    {
+      "drop_date": "2026-11-14",
+      "accept": 2,
+      "warning": 0,
+      "quarantine": 1,
+      "rows_loaded": 143,
+      "rows_held": 51
+    },
+    {
+      "drop_date": "2026-11-15",
+      "accept": 2,
+      "warning": 0,
+      "quarantine": 1,
+      "rows_loaded": 126,
+      "rows_held": 57
+    },
+    {
+      "drop_date": "2026-11-16",
+      "accept": 2,
+      "warning": 0,
+      "quarantine": 1,
+      "rows_loaded": 99,
+      "rows_held": 80
+    },
+    {
+      "drop_date": "2026-11-17",
+      "accept": 2,
+      "warning": 0,
+      "quarantine": 1,
+      "rows_loaded": 136,
+      "rows_held": 6
+    },
+    {
+      "drop_date": "2026-11-18",
+      "accept": 2,
+      "warning": 0,
+      "quarantine": 1,
+      "rows_loaded": 131,
+      "rows_held": 60
+    },
+    {
+      "drop_date": "2026-11-19",
+      "accept": 2,
+      "warning": 0,
+      "quarantine": 1,
+      "rows_loaded": 107,
+      "rows_held": 90
+    },
+    {
+      "drop_date": "2026-11-20",
+      "accept": 3,
+      "warning": 0,
+      "quarantine": 0,
+      "rows_loaded": 195,
+      "rows_held": 0
+    },
+    {
+      "drop_date": "2026-11-21",
+      "accept": 2,
+      "warning": 0,
+      "quarantine": 1,
+      "rows_loaded": 136,
+      "rows_held": 54
+    },
+    {
+      "drop_date": "2026-11-22",
+      "accept": 2,
+      "warning": 0,
+      "quarantine": 1,
+      "rows_loaded": 113,
+      "rows_held": 80
+    },
+    {
+      "drop_date": "2026-11-23",
+      "accept": 2,
+      "warning": 0,
+      "quarantine": 1,
+      "rows_loaded": 131,
+      "rows_held": 74
+    },
+    {
+      "drop_date": "2026-11-24",
+      "accept": 3,
+      "warning": 0,
+      "quarantine": 0,
+      "rows_loaded": 187,
+      "rows_held": 0
+    },
+    {
+      "drop_date": "2026-11-25",
+      "accept": 2,
+      "warning": 0,
+      "quarantine": 1,
+      "rows_loaded": 136,
+      "rows_held": 50
+    },
+    {
+      "drop_date": "2026-11-26",
+      "accept": 2,
+      "warning": 0,
+      "quarantine": 1,
+      "rows_loaded": 133,
+      "rows_held": 55
+    },
+    {
+      "drop_date": "2026-11-27",
+      "accept": 2,
+      "warning": 0,
+      "quarantine": 1,
+      "rows_loaded": 115,
+      "rows_held": 80
+    },
+    {
+      "drop_date": "2026-11-28",
+      "accept": 2,
+      "warning": 0,
+      "quarantine": 1,
+      "rows_loaded": 130,
+      "rows_held": 66
+    },
+    {
+      "drop_date": "2026-11-29",
+      "accept": 2,
+      "warning": 0,
+      "quarantine": 1,
+      "rows_loaded": 143,
+      "rows_held": 54
+    },
+    {
+      "drop_date": "2026-11-30",
+      "accept": 3,
+      "warning": 0,
+      "quarantine": 0,
+      "rows_loaded": 191,
+      "rows_held": 0
+    }
+  ]
+}

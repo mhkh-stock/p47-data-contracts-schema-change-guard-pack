@@ -1,0 +1,8 @@
+# Pinned to the exact versions that built this delivery (verified Dec 2026).
+openpyxl==3.1.2
+reportlab==5.0.1
+matplotlib==3.6.3
+numpy==1.26.4
+# Python 3.12. Contracts, guard, warehouse, analysis and checks are
+# stdlib only (csv/json/sqlite3); openpyxl is used only by the
+# workbook build/checks, reportlab + matplotlib only by PDF/charts.

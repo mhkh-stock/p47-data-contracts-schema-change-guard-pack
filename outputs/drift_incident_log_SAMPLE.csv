@@ -1,0 +1,25 @@
+source,drop_date,contract_version,check_name,severity,decision,detail
+orders,2026-11-05,1,column_order_changed,NON_BREAKING,ACCEPT_WITH_WARNING,"column order differs from the contract; loader reads by name, so this cannot break reports"
+payments,2026-11-06,1,column_order_changed,NON_BREAKING,ACCEPT_WITH_WARNING,"column order differs from the contract; loader reads by name, so this cannot break reports"
+inventory,2026-11-07,1,extra_column,NON_BREAKING,ACCEPT_WITH_WARNING,column 'bin_location' is not in contract v1; ignored by the by-name loader -- contract it or drop it
+orders,2026-11-08,1,extra_column,NON_BREAKING,ACCEPT_WITH_WARNING,column 'delivery_note' is not in contract v1; ignored by the by-name loader -- contract it or drop it
+payments,2026-11-10,1,median_out_of_bounds,BREAKING,QUARANTINE,"amount_pkr median is 191, contract expects 500-200,000 -- silent unit/currency change?"
+payments,2026-11-10,1,enum_value_added,BREAKING,QUARANTINE,currency has unapproved value(s) ['USD'] on 53 row(s); contract v1 allows ['PKR']
+inventory,2026-11-11,1,type_widening,NON_BREAKING,ACCEPT_WITH_WARNING,"qty_on_hand arrives as decimal (e.g. '380.0'); values stay integral, int->decimal widening is safe"
+orders,2026-11-12,1,missing_required_column,BREAKING,QUARANTINE,required column 'unit_price_pkr' is absent; unexpected column(s) ['price_pkr'] present -- possible unapproved rename
+inventory,2026-11-13,1,missing_required_column,BREAKING,QUARANTINE,required column 'sku' is absent; unexpected column(s) ['item_code'] present -- possible unapproved rename
+payments,2026-11-14,1,missing_required_column,BREAKING,QUARANTINE,required column 'reference' is absent
+orders,2026-11-15,1,enum_value_added,BREAKING,QUARANTINE,"status has unapproved value(s) ['partially_dispatched'] on 14 row(s); contract v1 allows ['completed', 'dispatched', 'pending', 'cancelled']"
+inventory,2026-11-16,1,value_out_of_range,BREAKING,QUARANTINE,"qty_on_hand has 15 value(s) outside contract range [0, 100000], e.g. -84"
+inventory,2026-11-16,1,cross_column_rule,BREAKING,QUARANTINE,15 row(s) break contract rule 'qty_reserved <= qty_on_hand'
+payments,2026-11-17,1,volume_out_of_bounds,BREAKING,QUARANTINE,"6 rows landed, contract volume is 30-80 rows/day (partial or duplicated file?)"
+orders,2026-11-18,1,type_change,BREAKING,QUARANTINE,"discount_pkr should be int but 31 value(s) arrive as text, e.g. '11,735'"
+inventory,2026-11-19,1,duplicate_keys,BREAKING,QUARANTINE,10 duplicate key(s) on sku+warehouse_code inside one drop; loading would double-count
+payments,2026-11-21,1,enum_value_added,BREAKING,QUARANTINE,"method has unapproved value(s) ['raast'] on 12 row(s); contract v1 allows ['cash', 'bank_transfer', 'card', 'cheque']"
+inventory,2026-11-22,1,median_out_of_bounds,BREAKING,QUARANTINE,"unit_cost_pkr median is 170,400, contract expects 200-3,200 -- silent unit/currency change?"
+orders,2026-11-23,2,duplicate_keys,BREAKING,QUARANTINE,8 duplicate key(s) on order_id inside one drop; loading would double-count
+payments,2026-11-25,1,value_out_of_range,BREAKING,QUARANTINE,"amount_pkr has 12 value(s) outside contract range [1, None], e.g. -69,263"
+orders,2026-11-26,2,null_rate_spike,BREAKING,QUARANTINE,"customer_id is blank on 19/55 rows (35%), contract cap 2%"
+inventory,2026-11-27,1,enum_value_added,BREAKING,QUARANTINE,"warehouse_code has unapproved value(s) ['WH-03'] on 8 row(s); contract v1 allows ['WH-01', 'WH-02']"
+orders,2026-11-28,2,date_format_change,BREAKING,QUARANTINE,"order_date should be YYYY-MM-DD but 66 value(s) arrive differently, e.g. '28/11/2026'"
+payments,2026-11-29,1,stale_drop,BREAKING,QUARANTINE,"newest payment_date is 2026-11-22, 7 day(s) before the 2026-11-29 drop; contract allows 1 day(s) lag"

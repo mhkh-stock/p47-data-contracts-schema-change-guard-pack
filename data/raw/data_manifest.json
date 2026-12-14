@@ -1,0 +1,1684 @@
+{
+  "business": "Hazara Distribution Co, Abbottabad",
+  "sample": true,
+  "seed": 47,
+  "period": [
+    "2026-11-01",
+    "2026-11-30"
+  ],
+  "sources": [
+    "orders",
+    "payments",
+    "inventory"
+  ],
+  "drops_total": 90,
+  "approved_change": {
+    "source": "orders",
+    "contract_version": 2,
+    "effective_from": "2026-11-20",
+    "change": "optional nullable promo_code added; status value partially_dispatched approved"
+  },
+  "representative_files": [
+    "inventory_2026-11-01_clean_SAMPLE.csv",
+    "inventory_2026-11-07_new_nullable_column_SAMPLE.csv",
+    "inventory_2026-11-11_type_widening_SAMPLE.csv",
+    "inventory_2026-11-13_column_renamed_SAMPLE.csv",
+    "inventory_2026-11-16_negative_stock_SAMPLE.csv",
+    "inventory_2026-11-19_duplicate_keys_SAMPLE.csv",
+    "inventory_2026-11-22_unit_change_paisa_SAMPLE.csv",
+    "inventory_2026-11-27_enum_value_added_SAMPLE.csv",
+    "orders_2026-11-01_clean_SAMPLE.csv",
+    "orders_2026-11-05_column_order_shuffle_SAMPLE.csv",
+    "orders_2026-11-08_new_nullable_column_SAMPLE.csv",
+    "orders_2026-11-12_column_renamed_SAMPLE.csv",
+    "orders_2026-11-15_enum_value_added_SAMPLE.csv",
+    "orders_2026-11-18_type_change_text_SAMPLE.csv",
+    "orders_2026-11-20_approved_contract_v2_SAMPLE.csv",
+    "orders_2026-11-23_duplicate_keys_SAMPLE.csv",
+    "orders_2026-11-26_null_rate_spike_SAMPLE.csv",
+    "orders_2026-11-28_date_format_change_SAMPLE.csv",
+    "payments_2026-11-01_clean_SAMPLE.csv",
+    "payments_2026-11-06_column_order_shuffle_SAMPLE.csv",
+    "payments_2026-11-10_currency_change_SAMPLE.csv",
+    "payments_2026-11-14_column_dropped_SAMPLE.csv",
+    "payments_2026-11-17_row_count_collapse_SAMPLE.csv",
+    "payments_2026-11-21_enum_value_added_SAMPLE.csv",
+    "payments_2026-11-25_negative_amounts_SAMPLE.csv",
+    "payments_2026-11-29_stale_drop_SAMPLE.csv"
+  ],
+  "drops": [
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-01",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-01",
+      "rows": 63,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-01",
+      "rows": 44,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-02",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-02",
+      "rows": 55,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-02",
+      "rows": 52,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-03",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-03",
+      "rows": 65,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-03",
+      "rows": 54,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-04",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-04",
+      "rows": 62,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-04",
+      "rows": 46,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-05",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-05",
+      "rows": 66,
+      "columns": [
+        "warehouse_code",
+        "channel",
+        "status",
+        "discount_pkr",
+        "unit_price_pkr",
+        "qty",
+        "sku",
+        "customer_id",
+        "order_date",
+        "order_id"
+      ],
+      "planted_kind": "column_order_shuffle",
+      "expected_decision": "ACCEPT_WITH_WARNING",
+      "description": "Columns shuffled; loader reads by name, so non-breaking."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-05",
+      "rows": 50,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-06",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-06",
+      "rows": 66,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-06",
+      "rows": 44,
+      "columns": [
+        "reference",
+        "currency",
+        "method",
+        "amount_pkr",
+        "order_id",
+        "payment_date",
+        "payment_id"
+      ],
+      "planted_kind": "column_order_shuffle",
+      "expected_decision": "ACCEPT_WITH_WARNING",
+      "description": "Columns shuffled; loader reads by name, so non-breaking."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-07",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level",
+        "bin_location"
+      ],
+      "planted_kind": "new_nullable_column",
+      "expected_decision": "ACCEPT_WITH_WARNING",
+      "description": "Unapproved extra nullable column bin_location; non-breaking."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-07",
+      "rows": 65,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-07",
+      "rows": 54,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-08",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-08",
+      "rows": 66,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code",
+        "delivery_note"
+      ],
+      "planted_kind": "new_nullable_column",
+      "expected_decision": "ACCEPT_WITH_WARNING",
+      "description": "Unapproved extra nullable column delivery_note; non-breaking, ignored by the loader, owner asked to contract it or drop it."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-08",
+      "rows": 48,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-09",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-09",
+      "rows": 58,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-09",
+      "rows": 51,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-10",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-10",
+      "rows": 57,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-10",
+      "rows": 53,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "currency_change",
+      "expected_decision": "QUARANTINE",
+      "description": "currency flips PKR -> USD and amounts shrink accordingly; schema shape is fine, meaning is not."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-11",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "type_widening",
+      "expected_decision": "ACCEPT_WITH_WARNING",
+      "description": "qty_on_hand arrives as integral decimals (120.0); widening int -> decimal is non-breaking when values stay integral."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-11",
+      "rows": 57,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-11",
+      "rows": 52,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-12",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-12",
+      "rows": 55,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code"
+      ],
+      "planted_kind": "column_renamed",
+      "expected_decision": "QUARANTINE",
+      "description": "unit_price_pkr renamed to price_pkr with no contract change."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-12",
+      "rows": 44,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-13",
+      "rows": 80,
+      "columns": [
+        "item_code",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "column_renamed",
+      "expected_decision": "QUARANTINE",
+      "description": "sku renamed to item_code with no contract change."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-13",
+      "rows": 60,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-13",
+      "rows": 55,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-14",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-14",
+      "rows": 63,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-14",
+      "rows": 51,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency"
+      ],
+      "planted_kind": "column_dropped",
+      "expected_decision": "QUARANTINE",
+      "description": "reference column dropped; reconciliation would go blind."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-15",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-15",
+      "rows": 57,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code"
+      ],
+      "planted_kind": "enum_value_added",
+      "expected_decision": "QUARANTINE",
+      "description": "status gains partially_dispatched before it was approved (approved later in contract v2, effective 2026-11-20)."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-15",
+      "rows": 46,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-16",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "negative_stock",
+      "expected_decision": "QUARANTINE",
+      "description": "15 rows carry negative qty_on_hand."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-16",
+      "rows": 55,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-16",
+      "rows": 44,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-17",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-17",
+      "rows": 56,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-17",
+      "rows": 6,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "row_count_collapse",
+      "expected_decision": "QUARANTINE",
+      "description": "Only 6 rows land (contract volume floor is 30): a partial file."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-18",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-18",
+      "rows": 60,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code"
+      ],
+      "planted_kind": "type_change_text",
+      "expected_decision": "QUARANTINE",
+      "description": "discount_pkr arrives as formatted text with thousands commas."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-18",
+      "rows": 51,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-19",
+      "rows": 90,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "duplicate_keys",
+      "expected_decision": "QUARANTINE",
+      "description": "10 sku+warehouse keys duplicated inside one snapshot."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-19",
+      "rows": 62,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-19",
+      "rows": 45,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-20",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-20",
+      "rows": 66,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code",
+        "promo_code"
+      ],
+      "planted_kind": "approved_contract_v2",
+      "expected_decision": "ACCEPT",
+      "description": "First drop under approved orders contract v2 (promo_code added, effective 2026-11-20)."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-20",
+      "rows": 49,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-21",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-21",
+      "rows": 56,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code",
+        "promo_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-21",
+      "rows": 54,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "enum_value_added",
+      "expected_decision": "QUARANTINE",
+      "description": "method gains raast with no contract change."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-22",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "unit_change_paisa",
+      "expected_decision": "QUARANTINE",
+      "description": "unit_cost_pkr silently switches to paisa (x100); schema is identical, valuation would explode 100x."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-22",
+      "rows": 66,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code",
+        "promo_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-22",
+      "rows": 47,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-23",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-23",
+      "rows": 74,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code",
+        "promo_code"
+      ],
+      "planted_kind": "duplicate_keys",
+      "expected_decision": "QUARANTINE",
+      "description": "8 order_id values duplicated inside one drop."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-23",
+      "rows": 51,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-24",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-24",
+      "rows": 62,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code",
+        "promo_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-24",
+      "rows": 45,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-25",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-25",
+      "rows": 56,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code",
+        "promo_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-25",
+      "rows": 50,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "negative_amounts",
+      "expected_decision": "QUARANTINE",
+      "description": "12 payments carry negative amount_pkr (reversals mixed into the receipts file)."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-26",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-26",
+      "rows": 55,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code",
+        "promo_code"
+      ],
+      "planted_kind": "null_rate_spike",
+      "expected_decision": "QUARANTINE",
+      "description": "customer_id blank on about 35% of rows (contract cap 2%)."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-26",
+      "rows": 53,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-27",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "enum_value_added",
+      "expected_decision": "QUARANTINE",
+      "description": "warehouse_code gains WH-03 (a new warehouse nobody told reporting about)."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-27",
+      "rows": 60,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code",
+        "promo_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-27",
+      "rows": 55,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-28",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-28",
+      "rows": 66,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code",
+        "promo_code"
+      ],
+      "planted_kind": "date_format_change",
+      "expected_decision": "QUARANTINE",
+      "description": "order_date switches from YYYY-MM-DD to DD/MM/YYYY."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-28",
+      "rows": 50,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-29",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-29",
+      "rows": 63,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code",
+        "promo_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-29",
+      "rows": 54,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "stale_drop",
+      "expected_decision": "QUARANTINE",
+      "description": "File lands on time but every payment_date is 7 days old: yesterday's extract re-sent under today's name."
+    },
+    {
+      "source": "inventory",
+      "drop_date": "2026-11-30",
+      "rows": 80,
+      "columns": [
+        "sku",
+        "warehouse_code",
+        "snapshot_date",
+        "qty_on_hand",
+        "qty_reserved",
+        "unit_cost_pkr",
+        "reorder_level"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "orders",
+      "drop_date": "2026-11-30",
+      "rows": 63,
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "sku",
+        "qty",
+        "unit_price_pkr",
+        "discount_pkr",
+        "status",
+        "channel",
+        "warehouse_code",
+        "promo_code"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    },
+    {
+      "source": "payments",
+      "drop_date": "2026-11-30",
+      "rows": 48,
+      "columns": [
+        "payment_id",
+        "payment_date",
+        "order_id",
+        "amount_pkr",
+        "method",
+        "currency",
+        "reference"
+      ],
+      "planted_kind": "clean",
+      "expected_decision": "ACCEPT",
+      "description": "No drift planted."
+    }
+  ],
+  "note": "Planted-truth manifest for src/checks.py ONLY. The guard (src/guard.py) never reads this file; it judges each drop against contracts/*.json alone."
+}
